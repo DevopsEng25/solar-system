@@ -38,7 +38,7 @@ pipeline {
                     }
                 }
 
-                stage('OWASP Dependency Check') {
+              /*  stage('OWASP Dependency Check') {
                     steps {
                         dependencyCheck additionalArguments: '''
                             --scan \'./\' 
@@ -55,7 +55,24 @@ pipeline {
                                                 stopBuild: false
                                             )
                     }
-                }
+                }*/
+
+                stage('OWASP Dependency Check') {
+    steps {
+        dependencyCheck additionalArguments: '''
+            --scan './'
+            --out './'
+            --format 'ALL'
+            --disableYarnAudit
+            --prettyPrint
+        ''', odcInstallation: 'OWASP-DepCheck-10'
+
+        dependencyCheckPublisher(
+            failedTotalCritical: 1,
+            pattern: 'dependency-check-report.xml'
+        )
+    }
+}
             }
         }
 
